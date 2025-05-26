@@ -59,8 +59,8 @@ extension/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/bhanu-pratap-rana/prompt-perfect.git
-   cd prompt-perfect
+   git clone https://github.com/bhanu-pratap-rana/prompt-perfect-generator.git
+   cd prompt-perfect-generator
    ```
 
 2. **Install dependencies**
@@ -179,7 +179,7 @@ This project is licensed under the ISC License - see the [LICENSE](LICENSE) file
 
 **Bhanu Pratap Rana** - [GitHub Profile](https://github.com/bhanu-pratap-rana)
 
-Project Link: [https://github.com/bhanu-pratap-rana/prompt-perfect](https://github.com/bhanu-pratap-rana/prompt-perfect)
+Project Link: [https://github.com/bhanu-pratap-rana/prompt-perfect-generator](https://github.com/bhanu-pratap-rana/prompt-perfect-generator)
 
 ---
 
