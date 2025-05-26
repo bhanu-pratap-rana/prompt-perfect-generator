@@ -1,0 +1,23 @@
+# Core dependencies
+langchain
+langchain-core
+pydantic
+python-dotenv
+streamlit
+
+# LLM providers
+langchain-openai
+langchain-groq
+langchain-cohere
+langchain-google-genai
+langchain-community
+langchain-ollama
+
+# Utilities
+requests
+beautifulsoup4
+lxml
+tiktoken
+diskcache
+markdown
+pygments

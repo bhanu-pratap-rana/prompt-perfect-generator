@@ -1,0 +1,89 @@
+<!-- src/popup/popup.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prompt Perfect</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Prompt Perfect</h1>
+      <p>AI-powered prompt engineering assistant</p>
+    </header>
+    
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="improve">Improve Prompt</button>
+      <button class="tab-btn" data-tab="extract">Extract Content</button>
+      <button class="tab-btn" data-tab="generate">Generate Code</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </div>
+    
+    <div class="tab-content active" id="improve-tab">
+      <textarea id="prompt-input" placeholder="Enter your prompt here or use text selected on the page..."></textarea>
+      <div class="actions">
+        <button id="use-selection">Use Selection</button>
+        <button id="improve-btn" class="primary-btn">Improve Prompt</button>
+      </div>
+      <div class="result-container" id="improve-result">
+        <!-- Results will appear here -->
+      </div>
+    </div>
+    
+    <div class="tab-content" id="extract-tab">
+      <input type="text" id="url-input" placeholder="Enter URL to extract content from">
+      <div class="actions">
+        <button id="use-current-url">Use Current Tab</button>
+        <button id="extract-btn" class="primary-btn">Extract & Analyze</button>
+      </div>
+      <div class="result-container" id="extract-result">
+        <!-- Results will appear here -->
+      </div>
+    </div>
+    
+    <div class="tab-content" id="generate-tab">
+      <textarea id="requirements-input" placeholder="Describe the code you want to generate..."></textarea>
+      <select id="language-select">
+        <option value="javascript">JavaScript</option>
+        <option value="python">Python</option>
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="typescript">TypeScript</option>
+      </select>
+      <div class="actions">
+        <button id="generate-btn" class="primary-btn">Generate Code</button>
+      </div>
+      <div class="result-container" id="generate-result">
+        <!-- Results will appear here -->
+      </div>
+    </div>
+    
+    <div class="tab-content" id="settings-tab">
+      <h3>API Settings</h3>
+      <div class="form-group">
+        <label for="openai-key">OpenAI API Key</label>
+        <input type="password" id="openai-key" placeholder="sk-...">
+      </div>
+      <div class="form-group">
+        <label for="groq-key">Groq API Key</label>
+        <input type="password" id="groq-key" placeholder="gsk_...">
+      </div>
+      <div class="form-group">
+        <label for="cohere-key">Cohere API Key</label>
+        <input type="password" id="cohere-key" placeholder="...">
+      </div>
+      <div class="actions">
+        <button id="clear-cache-btn">Clear Cache</button>
+        <button id="save-settings-btn" class="primary-btn">Save Settings</button>
+      </div>
+      <div id="settings-status"></div>
+    </div>
+    
+    <footer>
+      <p>Made with ❤️ using LangChain</p>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
