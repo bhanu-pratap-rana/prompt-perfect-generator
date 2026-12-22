@@ -2,7 +2,7 @@
 const path = require('path');
 const CopyPlugin = require('copy-webpack-plugin');
 const webpack = require('webpack');
-const DotenvPlugin = require('dotenv-webpack');
+require('dotenv').config();
 
 module.exports = {
   mode: 'development',
@@ -25,30 +25,24 @@ module.exports = {
         { from: 'src/popup/popup.css', to: 'popup/popup.css' }
       ],
     }),
-    new DotenvPlugin({
-      systemvars: true
-    }),
+    // Keys come from .env (git-ignored) or the shell. Never hardcode them here.
+    // They are compiled into dist/, so do not publish a build made with your keys.
     new webpack.DefinePlugin({
-      // Hardcoded environment variables since .env is blocked
       'process.env': JSON.stringify({
-        GROQ_API_BASE_URL: 'https://api.groq.com/openai/v1',
-        GROQ_API_KEY: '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',
-        GROQ_MODEL: 'llama-3.3-70b-versatile',
-        
-        GEMINI_API_BASE_URL: 'https://generativelanguage.googleapis.com/v1beta2',
-        GEMINI_API_KEY: 'AIzaSyAB-P17IWwBV0WbH1JCpI4cGvJa95CJIwA',
-        GEMINI_MODEL: 'gemini-1.5-flash',
-        
-        COHERE_API_BASE_URL: 'https://api.cohere.com/v2',
-        COHERE_API_KEY: 'ocTDFAg5wFqtddTvbo1kRZ9jjOLFvXjziCQjj1OFv',
-        COHERE_MODEL: 'command-a-03-2025',
-        
-        OPENROUTER_API_BASE_URL: 'https://openrouter.ai/api/v1',
-        OPENROUTER_API_KEY: 'sk-or-v1-ef3495cfe1f04eb881bfab159da1a0c60d30717da9a8b05304d8369f87d5f56',
-        OPENROUTER_MODEL: 'mistral-7b',
-        
-        OLLAMA_API_BASE_URL: 'http://127.0.0.1:11434/v1',
-        OLLAMA_MODEL: 'deepseek-r1:8b'
+        GROQ_API_BASE_URL: process.env.GROQ_API_BASE_URL || 'https://api.groq.com/openai/v1',
+        GROQ_API_KEY: process.env.GROQ_API_KEY || '',
+        GROQ_MODEL: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+        GEMINI_API_BASE_URL: process.env.GEMINI_API_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta2',
+        GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',
+        GEMINI_MODEL: process.env.GEMINI_MODEL || 'gemini-1.5-flash',
+        COHERE_API_BASE_URL: process.env.COHERE_API_BASE_URL || 'https://api.cohere.com/v2',
+        COHERE_API_KEY: process.env.COHERE_API_KEY || '',
+        COHERE_MODEL: process.env.COHERE_MODEL || 'command-a-03-2025',
+        OPENROUTER_API_BASE_URL: process.env.OPENROUTER_API_BASE_URL || 'https://openrouter.ai/api/v1',
+        OPENROUTER_API_KEY: process.env.OPENROUTER_API_KEY || '',
+        OPENROUTER_MODEL: process.env.OPENROUTER_MODEL || 'mistral-7b',
+        OLLAMA_API_BASE_URL: process.env.OLLAMA_API_BASE_URL || 'http://127.0.0.1:11434/v1',
+        OLLAMA_MODEL: process.env.OLLAMA_MODEL || 'deepseek-r1:8b'
       })
     })
   ],
